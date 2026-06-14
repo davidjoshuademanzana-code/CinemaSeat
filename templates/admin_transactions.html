@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transactions | SeatNema</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:'Inter',sans-serif;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    border-bottom:1px solid rgba(232,184,75,.2);
+}
+
+.logo{
+    font-family:'Bebas Neue';
+    font-size:3rem;
+    color:#e8b84b;
+}
+
+.btn{
+    background:#e8b84b;
+    color:black;
+    padding:10px 15px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.container{
+    padding:40px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#e8b84b;
+    color:black;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #333;
+    text-align:center;
+}
+
+tr:hover{
+    background:#111;
+}
+
+.badge{
+    padding:5px 10px;
+    border-radius:6px;
+    font-size:0.8rem;
+}
+
+.paid{
+    background:#2ecc71;
+    color:black;
+}
+
+.pending{
+    background:#e74c3c;
+    color:white;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">BOOKING TRANSACTIONS</div>
+
+    <a href="/admin" class="btn">Back</a>
+</div>
+
+<div class="container">
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Movie</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Seat</th>
+    <th>Amount</th>
+    <th>Mode</th>
+    <th>Payment Status</th>
+</tr>
+
+{% for t in transactions %}
+<tr>
+
+    <td>{{ t.reservation_id }}</td>
+    <td>{{ t.full_name }}</td>
+    <td>{{ t.title }}</td>
+    <td>{{ t.show_date }}</td>
+    <td>{{ t.show_time }}</td>
+    <td>{{ t.row_label }}{{ t.seat_number }}</td>
+    <td>₱{{ t.seat_price }}</td>
+
+    <!-- MODE OF PAYMENT -->
+    <td>{{ t.payment_method or 'Not Paid' }}</td>
+
+    <!-- PAYMENT STATUS -->
+    <td>
+        {% if t.payment_status == 'PAID' %}
+            <span class="badge paid">PAID</span>
+        {% else %}
+            <span class="badge pending">UNPAID</span>
+        {% endif %}
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

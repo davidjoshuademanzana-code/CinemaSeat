@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Choose Cinema Format | SeatNema</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+    background:black;
+    color:white;
+}
+
+/* VIDEO BACKGROUND */
+.bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:blur(12px) brightness(0.4);
+    transform:scale(1.1);
+    z-index:-3;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at center,
+        rgba(0,0,0,0.2),
+        rgba(0,0,0,0.88));
+    z-index:-2;
+}
+
+/* FLOATING PARTICLES */
+.popcorn{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#e8b84b;
+    border-radius:50%;
+    opacity:.6;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:1;
+    }
+}
+
+/* CENTER CONTENT */
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    width:90%;
+}
+
+/* TITLE */
+.title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:5rem;
+    color:#e8b84b;
+    letter-spacing:5px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:1rem;
+    color:#d5d5d5;
+    margin-bottom:50px;
+}
+
+/* BUTTON LAYOUT */
+.buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+/* FORMAT CARD BUTTONS */
+.btn{
+    width:420px;
+    min-height:260px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    border:2px solid rgba(232,184,75,.35);
+    border-radius:18px;
+
+    background:rgba(255,255,255,.04);
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    transition:.35s;
+    box-shadow:0 0 25px rgba(0,0,0,.4);
+}
+
+.btn:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:#e8b84b;
+    box-shadow:0 0 35px rgba(232,184,75,.25);
+}
+
+/* TEXT INSIDE CARDS */
+.format-name{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:3.5rem;
+    color:#e8b84b;
+    letter-spacing:4px;
+}
+
+.desc{
+    margin-top:15px;
+    width:80%;
+    text-align:center;
+    font-size:1rem;
+    line-height:1.6;
+    opacity:.85;
+}
+
+/* SEAT PREVIEW */
+.seats{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    opacity:.6;
+}
+
+.seat{
+    width:16px;
+    height:16px;
+    background:#333;
+    border-radius:4px;
+    animation:pulse 2s infinite;
+}
+
+.seat:nth-child(2){animation-delay:.2s;}
+.seat:nth-child(3){animation-delay:.4s;}
+.seat:nth-child(4){animation-delay:.6s;}
+.seat:nth-child(5){animation-delay:.8s;}
+
+@keyframes pulse{
+    0%,100%{
+        background:#333;
+        transform:scale(1);
+    }
+    50%{
+        background:#e8b84b;
+        transform:scale(1.2);
+    }
+}
+
+/* BACK BUTTON */
+.back{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.back a{
+    color:#888;
+    text-decoration:none;
+    border:1px solid rgba(232,184,75,.3);
+    padding:10px 18px;
+    border-radius:6px;
+    transition:.3s;
+}
+
+.back a:hover{
+    color:#e8b84b;
+    border-color:#e8b84b;
+    background:rgba(232,184,75,.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video class="bg-video" autoplay muted loop>
+    <source src="https://cdn.coverr.co/videos/coverr-a-movie-projector-1576/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- FLOATING PARTICLES -->
+<script>
+for(let i=0;i<70;i++){
+    let p=document.createElement("div");
+    p.className="popcorn";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="title">CHOOSE CINEMA HALL</div>
+
+    <div class="subtitle">
+        Select your preferred cinema experience
+    </div>
+
+    <div class="buttons">
+
+        <a href="/set-format/standard" class="btn">
+
+            <div class="format-name">STANDARD</div>
+
+            <div class="desc">
+                Comfortable viewing experience with crystal-clear visuals, premium seating, and immersive sound.
+            </div>
+
+        </a>
+
+        <a href="/set-format/imax" class="btn">
+
+            <div class="format-name">IMAX</div>
+
+            <div class="desc">
+                Massive screen, enhanced visuals, and powerful surround sound for a premium cinema experience.
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="seats">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<div class="back">
+    <a href="/home">← Back to Movies</a>
+</div>
+
+</body>
+</html>

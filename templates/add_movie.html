@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Movie</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+form{
+    width:520px;
+    padding:25px;
+    background:#141414;
+    border-radius:12px;
+    border:1px solid #333;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+/* SECTIONS */
+.section{
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+}
+
+/* STANDARD STYLE */
+.standard{
+    border:1px solid #3b82f6;
+    background:rgba(59,130,246,0.08);
+}
+
+/* IMAX STYLE */
+.imax{
+    border:1px solid #f59e0b;
+    background:rgba(245,158,11,0.08);
+}
+
+.section h3{
+    margin:0 0 10px 0;
+    font-size:14px;
+    text-align:center;
+    letter-spacing:1px;
+}
+
+.standard h3{
+    color:#3b82f6;
+}
+
+.imax h3{
+    color:#f59e0b;
+}
+
+input, textarea{
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+    box-sizing:border-box;
+    background:#1f1f1f;
+    color:white;
+}
+
+textarea{
+    resize:none;
+    height:80px;
+}
+
+.tag{
+    text-align:center;
+    font-size:12px;
+    padding:6px;
+    border-radius:6px;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.standard .tag{
+    background:#3b82f6;
+    color:white;
+}
+
+.imax .tag{
+    background:#f59e0b;
+    color:black;
+}
+
+.split{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#e8b84b;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:15px;
+    border-radius:6px;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#d4a93f;
+}
+</style>
+</head>
+
+<body>
+
+<form method="POST">
+
+    <h2>Add Movie</h2>
+
+    <!-- MOVIE DETAILS -->
+    <div class="section" style="border:1px solid #444;">
+        <h3 style="color:#aaa;">MOVIE DETAILS</h3>
+
+        <input name="title" placeholder="Title" required>
+        <input name="genre" placeholder="Genre" required>
+        <input name="duration" placeholder="Duration (minutes)" required>
+        <input name="rating" placeholder="Rating" required>
+
+        <textarea name="synopsis" placeholder="Synopsis"></textarea>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="section standard">
+
+        <h3>STANDARD SHOWING</h3>
+        <div class="tag">Standard Cinema Experience</div>
+
+        <input type="hidden" name="standard_hall" value="Standard">
+
+        <div class="split">
+            <input type="date" name="standard_date" required>
+            <input type="time" name="standard_time" required>
+        </div>
+
+        <input name="price_standard" placeholder="Standard Price" required>
+    </div>
+
+    <!-- IMAX -->
+    <div class="section imax">
+
+        <h3>IMAX SHOWING</h3>
+        <div class="tag">Premium IMAX Experience</div>
+
+        <input type="hidden" name="imax_hall" value="IMAX">
+
+        <div class="split">
+            <input type="date" name="imax_date" required>
+            <input type="time" name="imax_time" required>
+        </div>
+
+        <input name="price_imax" placeholder="IMAX Price" required>
+    </div>
+
+    <button type="submit">Add Movie</button>
+
+</form>
+
+</body>
+</html>

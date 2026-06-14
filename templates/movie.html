@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Movie Schedules</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#0b0b0b;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* POPCORN BACKGROUND LAYER */
+.popcorn-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    overflow:hidden;
+}
+
+/* POPCORN DOTS */
+.popcorn{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#e8b84b;
+    border-radius:50%;
+    opacity:0.08;
+    animation:floatUp linear infinite;
+}
+
+/* floating animation */
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh) scale(0.8);
+        opacity:0;
+    }
+    20%{
+        opacity:0.1;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* MAIN CONTAINER */
+.wrapper{
+    max-width:900px;
+    margin:0 auto;
+    padding:40px 20px;
+}
+
+/* MOVIE TITLE */
+h2{
+    font-size:2.2rem;
+    margin-bottom:10px;
+}
+
+p.synopsis{
+    opacity:0.7;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+/* HEADER ROW */
+.header-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.badge{
+    border:1px solid rgba(232,184,75,0.3);
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:0.8rem;
+    color:#e8b84b;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:18px;
+}
+
+/* CARD */
+.card{
+    background:rgba(20,20,20,0.85);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:14px;
+    padding:18px;
+    backdrop-filter: blur(6px);
+    transition:0.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(232,184,75,0.4);
+}
+
+/* TEXT */
+.date{
+    font-size:0.85rem;
+    opacity:0.6;
+}
+
+.time{
+    font-size:1.2rem;
+    font-weight:700;
+    margin:8px 0;
+}
+
+.hall{
+    font-size:0.9rem;
+    opacity:0.7;
+}
+
+.price{
+    margin-top:10px;
+    color:#e8b84b;
+    font-weight:700;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    padding:10px;
+    background:#e8b84b;
+    color:#0b0b0b;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:700;
+    transition:0.2s;
+}
+
+.btn:hover{
+    opacity:0.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- POPCORN BACKGROUND -->
+<div class="popcorn-bg" id="popcorn-bg"></div>
+
+<div class="wrapper">
+
+    <!-- TITLE -->
+    <h2>{{ movie.title }}</h2>
+
+    <p class="synopsis">
+        {{ movie.synopsis }}
+    </p>
+
+    <!-- HEADER -->
+    <div class="header-row">
+        <h3>Available Schedules</h3>
+        <div class="badge">{{ cinema_type|upper }}</div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+    {% for s in schedules %}
+    <div class="card">
+
+        <div class="date">{{ s.show_date }}</div>
+
+        <div class="time">{{ s.show_time }}</div>
+
+        <div class="hall">
+            Hall: {{ s.hall_type|upper }}
+        </div>
+
+        <div class="price">
+            ₱{{ s.price_imax if s.hall_type|lower == 'imax' else s.price_standard }}
+        </div>
+
+        <a href="/schedule/{{ s.schedule_id }}" class="btn">
+            Select Seats
+        </a>
+
+    </div>
+    {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+/* GENERATE MINIMAL POPCORN ANIMATION */
+const container = document.getElementById("popcorn-bg");
+
+for(let i=0;i<35;i++){
+    let dot = document.createElement("div");
+    dot.classList.add("popcorn");
+
+    dot.style.left = Math.random()*100 + "vw";
+    dot.style.animationDuration = (5 + Math.random()*6) + "s";
+    dot.style.animationDelay = Math.random()*5 + "s";
+
+    container.appendChild(dot);
+}
+
+</script>
+
+</body>
+</html>

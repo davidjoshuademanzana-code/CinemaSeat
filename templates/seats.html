@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Seats</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:white;
+    font-family:'Inter',sans-serif;
+}
+
+/* WRAPPER */
+.wrapper{
+    max-width:1000px;
+    margin:0 auto;
+    padding:40px 20px;
+    text-align:center;
+}
+
+/* TITLE */
+h2{
+    font-size:2rem;
+    margin-bottom:5px;
+}
+
+h3{
+    opacity:0.7;
+    margin-bottom:30px;
+}
+
+/* SCREEN */
+.screen{
+    width:78%;
+    height:50px;
+    margin:0 auto 55px auto;
+    background:linear-gradient(90deg,#e8b84b,#6b4e16);
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    color:#0b0b0b;
+    letter-spacing:3px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* CINEMA SEATING AREA */
+.cinema{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    align-items:center;
+}
+
+/* ROW */
+.row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+}
+
+/* ROW LABEL (A–F STYLE FEEL) */
+.row-label{
+    width:28px;
+    font-size:0.75rem;
+    opacity:0.5;
+}
+
+/* LEFT / RIGHT BLOCKS */
+.block{
+    display:flex;
+    gap:8px;
+}
+
+/* BIG C5 STYLE AISLE (CENTER SPACE) */
+.aisle{
+    width:80px;
+    height:38px;
+    border-left:2px dashed rgba(232,184,75,0.2);
+    border-right:2px dashed rgba(232,184,75,0.2);
+}
+
+/* SEATS */
+.seat{
+    width:38px;
+    height:38px;
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.72rem;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.2s;
+    border:1px solid rgba(232,184,75,0.25);
+    user-select:none;
+}
+
+/* AVAILABLE */
+.available{
+    background:#1f1f1f;
+    color:#e8b84b;
+}
+
+.available:hover{
+    transform:scale(1.2);
+    background:#e8b84b;
+    color:#0b0b0b;
+    box-shadow:0 0 12px rgba(232,184,75,0.4);
+}
+
+/* RESERVED */
+.reserved{
+    background:#b30000;
+    color:white;
+    opacity:0.5;
+    pointer-events:none;
+}
+
+/* VIP CENTER ROW SPICE (C5 FEEL) */
+.row:nth-child(3) .seat.available{
+    border:1px solid #e8b84b;
+    box-shadow:0 0 10px rgba(232,184,75,0.25);
+}
+
+/* LEGEND */
+.legend{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    font-size:0.85rem;
+    margin-top:35px;
+}
+
+.box{
+    width:14px;
+    height:14px;
+    border-radius:4px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <h2>Select Your Seat</h2>
+    <h3>{{ schedule.title }}</h3>
+
+    <div class="screen">SCREEN</div>
+
+    <!-- CINEMA -->
+    <div class="cinema">
+
+        {% set rows = ['A','B','C','D','E','F'] %}
+
+        {% for row_label in rows %}
+
+        {% set row_seats = seats | selectattr("row_label","equalto",row_label) | list %}
+
+        <div class="row">
+
+            <!-- ROW LABEL -->
+            <div class="row-label">{{ row_label }}</div>
+
+            <!-- LEFT SIDE -->
+            <div class="block">
+                {% for seat in row_seats[:5] %}
+                    {% if seat.seat_id in reserved %}
+                        <div class="seat reserved">X</div>
+                    {% else %}
+                        <a class="seat available"
+                           href="{{ url_for('reserve', schedule_id=schedule_id, seat_id=seat.seat_id) }}">
+                            {{ seat.seat_number }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- C5 STYLE AISLE -->
+            <div class="aisle"></div>
+
+            <!-- RIGHT SIDE -->
+            <div class="block">
+                {% for seat in row_seats[5:] %}
+                    {% if seat.seat_id in reserved %}
+                        <div class="seat reserved">X</div>
+                    {% else %}
+                        <a class="seat available"
+                           href="{{ url_for('reserve', schedule_id=schedule_id, seat_id=seat.seat_id) }}">
+                            {{ seat.seat_number }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend">
+
+        <div>
+            <div class="box" style="background:#1f1f1f;border:1px solid #e8b84b;"></div>
+            Available
+        </div>
+
+        <div>
+            <div class="box" style="background:#b30000;"></div>
+            Reserved
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

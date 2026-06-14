@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment | SeatNema</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: black;
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* BACKGROUND EFFECT */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #111, black);
+    z-index: -2;
+}
+
+.card {
+    width: 420px;
+    padding: 30px;
+    background: rgba(20,20,20,0.85);
+    border: 1px solid rgba(232,184,75,0.2);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+h2 {
+    font-family: 'Bebas Neue';
+    color: #e8b84b;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.movie-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+.amount {
+    font-size: 2rem;
+    margin: 15px 0;
+    color: #e8b84b;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #e8b84b;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c9952a;
+}
+
+.small {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+
+    <h2>Payment</h2>
+
+    <!-- FIXED SAFE DISPLAY -->
+    <div class="movie-title">
+        Reservation #{{ data.reservation_id }}
+    </div>
+
+    <div class="amount">
+        ₱{{ data.total_amount }}
+    </div>
+
+    <!-- PAYMENT FORM CONNECTED TO PROCESS ROUTE -->
+    <form method="POST" action="/payment/process/{{ data.reservation_id }}">
+
+        <select name="payment_method" required>
+            <option value="card">Credit / Debit Card</option>
+            <option value="gcash">GCash</option>
+            <option value="paypal">PayPal</option>
+        </select>
+
+        <button type="submit">Pay Now</button>
+
+    </form>
+
+    <div class="small">
+        Secure payment powered by SeatNema
+    </div>
+
+</div>
+
+</body>
+</html>

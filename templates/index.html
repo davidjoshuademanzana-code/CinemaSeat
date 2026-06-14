@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeatNema</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: black;
+}
+
+/* =========================
+   BLURRED VIDEO BACKGROUND
+========================= */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(12px) brightness(0.4);
+    transform: scale(1.1);
+    z-index: -3;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.2), rgba(0,0,0,0.85));
+    z-index: -2;
+}
+
+/* =========================
+   POPCORN PARTICLES
+========================= */
+.popcorn {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #e8b84b;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+}
+
+/* =========================
+   CENTER LAYOUT
+========================= */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+/* TITLE */
+.title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: #e8b84b;
+    letter-spacing: 6px;
+}
+
+/* BUTTON STACK */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+    text-decoration: none;
+    width: 180px;
+    text-align: center;
+}
+
+.primary {
+    background: #e8b84b;
+    color: black;
+}
+
+.primary:hover {
+    background: #c9952a;
+}
+
+.secondary {
+    border: 1px solid #e8b84b;
+    color: #e8b84b;
+}
+
+.secondary:hover {
+    background: rgba(232,184,75,0.1);
+}
+
+/* =========================
+   CINEMA SEAT PREVIEW
+========================= */
+.seats {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    opacity: 0.6;
+}
+
+.seat {
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 3px;
+    animation: pulse 2s infinite;
+}
+
+.seat:nth-child(2) { animation-delay: 0.2s; }
+.seat:nth-child(3) { animation-delay: 0.4s; }
+.seat:nth-child(4) { animation-delay: 0.6s; }
+.seat:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes pulse {
+    0%,100% { background:#333; transform: scale(1); }
+    50% { background:#e8b84b; transform: scale(1.2); }
+}
+
+/* =========================
+   ADMIN (VERY BOTTOM)
+========================= */
+.admin {
+    position: absolute;
+    bottom: 25px; /* moved slightly UP from 10px */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+}
+
+.admin a {
+    color: #7a7670;
+    text-decoration: none;
+
+    /* NEW BORDER STYLE */
+    padding: 6px 14px;
+    border: 1px solid rgba(232,184,75,0.35);
+    border-radius: 6px;
+
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.admin a:hover {
+    color: #e8b84b;
+    border-color: #e8b84b;
+    background: rgba(232,184,75,0.08);
+}
+
+/* =========================
+   POPCORN JS PLACEHOLDER
+========================= */
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+<video class="bg-video" autoplay muted loop>
+    <source src="https://cdn.coverr.co/videos/coverr-a-movie-projector-1576/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- POPCORN SCRIPT -->
+<script>
+for (let i = 0; i < 67; i++) {
+    let p = document.createElement("div");
+    p.className = "popcorn";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="title">SEATNEMA</div>
+
+    <div class="buttons">
+        <a href="/login" class="btn primary">Sign In</a>
+        <a href="/register" class="btn secondary">Create Account</a>
+    </div>
+
+    <div class="seats">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+    </div>
+
+</div>
+
+<!-- ADMIN LOGIN (VERY BOTTOM OF SCREEN) -->
+<div class="admin">
+    <a href="/admin_login">Admin Login</a>
+</div>
+
+</body>
+</html>

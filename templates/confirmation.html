@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Confirmed | SeatNema</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at center, #1a1a1a, #000);
+    color: white;
+}
+
+/* TICKET CARD */
+.ticket {
+    width: 420px;
+    padding: 30px;
+    border-radius: 16px;
+
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(232,184,75,0.3);
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* GOLD ACCENT BAR */
+.ticket::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #e8b84b, #c9952a);
+}
+
+/* TITLE */
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: #e8b84b;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* DETAILS */
+.info {
+    margin: 10px 0;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 0;
+}
+
+.label {
+    opacity: 0.6;
+}
+
+.value {
+    font-weight: 600;
+    color: #fff;
+}
+
+/* BUTTON */
+a {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    text-decoration: none;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    background: #e8b84b;
+    color: black;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+a:hover {
+    background: #c9952a;
+    transform: translateY(-2px);
+}
+
+/* SMALL DECOR DOTS */
+.dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #e8b84b;
+    border-radius: 50%;
+    opacity: 0.3;
+}
+.dot1 { top: 20px; right: 20px; }
+.dot2 { bottom: 20px; left: 20px; }
+</style>
+</head>
+
+<body>
+
+<div class="ticket">
+
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+
+    <h1>Booking Confirmed</h1>
+
+    <div class="info">
+        <span class="label">Reference</span>
+        <span class="value">{{ reference_code }}</span>
+    </div>
+
+    <div class="info">
+        <span class="label">Seat</span>
+        <span class="value">{{ seat_label }}</span>
+    </div>
+
+    <div class="info">
+        <span class="label">Amount Paid</span>
+        <span class="value">₱{{ amount }}</span>
+    </div>
+
+    <a href="/home">Back to Home</a>
+
+</div>
+
+</body>
+</html>
