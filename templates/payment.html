@@ -20,7 +20,6 @@ body {
     overflow: hidden;
 }
 
-/* BACKGROUND EFFECT */
 .bg {
     position: fixed;
     width: 100%;
@@ -100,7 +99,6 @@ button:hover {
 
     <h2>Payment</h2>
 
-    <!-- FIXED SAFE DISPLAY -->
     <div class="movie-title">
         Reservation #{{ data.reservation_id }}
     </div>
@@ -109,7 +107,6 @@ button:hover {
         ₱{{ data.total_amount }}
     </div>
 
-    <!-- PAYMENT FORM CONNECTED TO PROCESS ROUTE -->
     <form method="POST" action="/payment/process/{{ data.reservation_id }}">
 
         <select name="payment_method" required>

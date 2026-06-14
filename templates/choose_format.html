@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Choose Cinema Format | SeatNema</title>
+<title>Choose Cinema Hall | SeatNema</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
@@ -16,7 +16,6 @@ body{
     color:white;
 }
 
-/* VIDEO BACKGROUND */
 .bg-video{
     position:fixed;
     top:0;
@@ -39,7 +38,6 @@ body{
     z-index:-2;
 }
 
-/* FLOATING PARTICLES */
 .popcorn{
     position:absolute;
     width:6px;
@@ -61,7 +59,6 @@ body{
     }
 }
 
-/* CENTER CONTENT */
 .container{
     position:absolute;
     top:50%;
@@ -71,7 +68,6 @@ body{
     width:90%;
 }
 
-/* TITLE */
 .title{
     font-family:'Bebas Neue',sans-serif;
     font-size:5rem;
@@ -86,7 +82,6 @@ body{
     margin-bottom:50px;
 }
 
-/* BUTTON LAYOUT */
 .buttons{
     display:flex;
     justify-content:center;
@@ -95,7 +90,6 @@ body{
     flex-wrap:wrap;
 }
 
-/* FORMAT CARD BUTTONS */
 .btn{
     width:420px;
     min-height:260px;
@@ -125,7 +119,6 @@ body{
     box-shadow:0 0 35px rgba(232,184,75,.25);
 }
 
-/* TEXT INSIDE CARDS */
 .format-name{
     font-family:'Bebas Neue',sans-serif;
     font-size:3.5rem;
@@ -142,7 +135,6 @@ body{
     opacity:.85;
 }
 
-/* SEAT PREVIEW */
 .seats{
     margin-top:50px;
     display:flex;
@@ -175,7 +167,6 @@ body{
     }
 }
 
-/* BACK BUTTON */
 .back{
     position:absolute;
     bottom:25px;
@@ -203,14 +194,12 @@ body{
 
 <body>
 
-<!-- VIDEO BACKGROUND -->
 <video class="bg-video" autoplay muted loop>
     <source src="https://cdn.coverr.co/videos/coverr-a-movie-projector-1576/1080p.mp4" type="video/mp4">
 </video>
 
 <div class="overlay"></div>
 
-<!-- FLOATING PARTICLES -->
 <script>
 for(let i=0;i<70;i++){
     let p=document.createElement("div");
@@ -221,7 +210,6 @@ for(let i=0;i<70;i++){
 }
 </script>
 
-<!-- MAIN CONTENT -->
 <div class="container">
 
     <div class="title">CHOOSE CINEMA HALL</div>
@@ -264,7 +252,6 @@ for(let i=0;i<70;i++){
 
 </div>
 
-<!-- BACK BUTTON -->
 <div class="back">
     <a href="/home">← Back to Movies</a>
 </div>

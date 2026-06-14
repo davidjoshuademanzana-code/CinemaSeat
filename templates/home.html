@@ -15,7 +15,6 @@ body{
     color:white;
 }
 
-/* HEADER */
 .header{
     background:#111;
     border-bottom:1px solid rgba(232,184,75,.2);
@@ -25,7 +24,6 @@ body{
     gap:20px;
 }
 
-/* LOGO */
 .logo{
     font-family:'Bebas Neue',sans-serif;
     font-size:3rem;
@@ -33,7 +31,6 @@ body{
     letter-spacing:3px;
 }
 
-/* MODE */
 .mode{
     color:#ccc;
     font-size:.95rem;
@@ -44,7 +41,6 @@ body{
     font-weight:600;
 }
 
-/* ACTIONS */
 .actions{
     display:flex;
     align-items:center;
@@ -52,7 +48,6 @@ body{
     flex:1;
 }
 
-/* BUTTONS */
 .btn{
     text-decoration:none;
     padding:10px 18px;
@@ -76,19 +71,16 @@ body{
     background:#cc2f2f;
 }
 
-/* PUSH LOGOUT RIGHT */
 .logout{
     margin-left:auto;
 }
 
-/* CONTAINER */
 .container{
     max-width:1200px;
     margin:auto;
     padding:40px 30px;
 }
 
-/* TITLE */
 .title{
     font-family:'Bebas Neue',sans-serif;
     font-size:4rem;
@@ -97,14 +89,12 @@ body{
     margin-bottom:40px;
 }
 
-/* GRID */
 .movies{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
     gap:25px;
 }
 
-/* CARD */
 .card{
     background:#161616;
     border:1px solid rgba(232,184,75,.15);
@@ -112,7 +102,6 @@ body{
     padding:20px;
 }
 
-/* BUTTON */
 .schedule-btn{
     display:block;
     text-align:center;
@@ -128,7 +117,6 @@ body{
     background:#c9952a;
 }
 
-/* UPCOMING LABEL */
 .label{
     margin-top:10px;
     padding:10px;
@@ -144,7 +132,6 @@ body{
 
 <body>
 
-<!-- HEADER -->
 <div class="header">
 
     <div>
@@ -173,10 +160,8 @@ body{
 
 </div>
 
-<!-- CONTENT -->
 <div class="container">
 
-    <!-- NOW SHOWING -->
     <div class="title">NOW SHOWING</div>
 
     <div class="movies">
@@ -191,7 +176,6 @@ body{
         {% endfor %}
     </div>
 
-    <!-- UPCOMING -->
     <div class="title" style="margin-top:60px;">UPCOMING MOVIES</div>
 
     <div class="movies">

@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS movies (
     price_standard REAL DEFAULT 250,
     price_imax REAL DEFAULT 450
 );
-
+ 
 CREATE TABLE IF NOT EXISTS cinema_halls (
     hall_id INTEGER PRIMARY KEY AUTOINCREMENT,
     hall_type TEXT NOT NULL

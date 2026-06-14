@@ -21,7 +21,6 @@ body {
     overflow: hidden;
 }
 
-/* BACKGROUND VIDEO */
 .bg-video {
     position: fixed;
     top: 0;
@@ -44,7 +43,6 @@ body {
     z-index: -2;
 }
 
-/* LOGIN BOX */
 .login-box {
     width: 380px;
     padding: 35px 30px;
@@ -64,7 +62,6 @@ body {
     align-items: center;
 }
 
-/* TITLE */
 h2 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 3rem;
@@ -73,7 +70,6 @@ h2 {
     margin-bottom: 20px;
 }
 
-/* FORM */
 form {
     width: 100%;
     display: flex;
@@ -81,7 +77,6 @@ form {
     align-items: center;
 }
 
-/* INPUT */
 input {
     width: 100%;
     padding: 14px;
@@ -109,7 +104,6 @@ input:focus {
     box-shadow: 0 0 10px rgba(232,184,75,0.3);
 }
 
-/* BUTTON */
 button {
     width: 100%;
     padding: 12px;
@@ -132,7 +126,6 @@ button:hover {
     transform: translateY(-2px);
 }
 
-/* 🔴 ERROR BOX (NEW FIX) */
 .error-box {
     width: 100%;
     padding: 10px;
@@ -148,7 +141,6 @@ button:hover {
     text-align: center;
 }
 
-/* FLOATING PARTICLES */
 .popcorn {
     position: absolute;
     width: 6px;
@@ -169,14 +161,12 @@ button:hover {
 
 <body>
 
-<!-- BACKGROUND VIDEO -->
 <video class="bg-video" autoplay muted loop>
     <source src="https://cdn.coverr.co/videos/coverr-a-movie-projector-1576/1080p.mp4" type="video/mp4">
 </video>
 
 <div class="overlay"></div>
 
-<!-- PARTICLES -->
 <script>
 for (let i = 0; i < 50; i++) {
     let p = document.createElement("div");
@@ -187,12 +177,10 @@ for (let i = 0; i < 50; i++) {
 }
 </script>
 
-<!-- LOGIN BOX -->
 <div class="login-box">
 
     <h2>ADMIN LOGIN</h2>
 
-    <!-- FLASH ERROR HANDLING (FIXED) -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             {% for category, message in messages %}

@@ -19,7 +19,6 @@ body {
     color: white;
 }
 
-/* BACKGROUND */
 .bg-video {
     position: fixed;
     top: 0;
@@ -40,7 +39,6 @@ body {
     z-index: -1;
 }
 
-/* CARD */
 .wrapper {
     width: 100%;
     display: flex;
@@ -61,7 +59,6 @@ body {
     text-align: center;
 }
 
-/* TITLE */
 .title {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 3rem;
@@ -70,7 +67,6 @@ body {
     margin-bottom: 22px;
 }
 
-/* FORM */
 form {
     width: 100%;
     display: flex;
@@ -79,7 +75,6 @@ form {
     gap: 12px;
 }
 
-/* INPUT */
 input {
     width: 100%;
     max-width: 300px;
@@ -97,7 +92,6 @@ input:focus {
     box-shadow: 0 0 10px rgba(232,184,75,0.2);
 }
 
-/* LABEL */
 .field-label {
     width: 100%;
     max-width: 300px;
@@ -107,7 +101,6 @@ input:focus {
     margin-top: 6px;
 }
 
-/* BUTTON */
 button {
     width: 100%;
     max-width: 300px;
@@ -124,7 +117,6 @@ button:hover {
     transform: scale(1.02);
 }
 
-/* LINKS */
 .link {
     margin-top: 16px;
     font-size: 0.85rem;
@@ -136,7 +128,6 @@ button:hover {
     text-decoration: none;
 }
 
-/* ERROR BOX (18+ MESSAGE) */
 .error-box {
     width: 100%;
     max-width: 300px;
@@ -149,7 +140,6 @@ button:hover {
     font-size: 0.85rem;
 }
 
-/* SMALL TEXT */
 .small {
     margin-top: 12px;
     font-size: 0.7rem;
@@ -161,7 +151,6 @@ button:hover {
 
 <body>
 
-<!-- BACKGROUND -->
 <video class="bg-video" autoplay muted loop>
     <source src="https://cdn.coverr.co/videos/coverr-a-movie-projector-1576/1080p.mp4">
 </video>
@@ -173,7 +162,6 @@ button:hover {
 
         <div class="title">Create Account</div>
 
-        <!-- 🔴 FLASH MESSAGE (18+ ERROR) -->
         {% with messages = get_flashed_messages() %}
             {% if messages %}
                 <div class="error-box">

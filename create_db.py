@@ -8,4 +8,4 @@ with open("seat.sql", "r", encoding="utf-8") as f:
 conn.commit()
 conn.close()
 
-print("Database initialized.")
+print("Database initialized.") 

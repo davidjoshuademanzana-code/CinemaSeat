@@ -16,7 +16,6 @@ body{
     overflow-x:hidden;
 }
 
-/* POPCORN BACKGROUND LAYER */
 .popcorn-bg{
     position:fixed;
     top:0;
@@ -27,7 +26,6 @@ body{
     overflow:hidden;
 }
 
-/* POPCORN DOTS */
 .popcorn{
     position:absolute;
     width:6px;
@@ -38,7 +36,6 @@ body{
     animation:floatUp linear infinite;
 }
 
-/* floating animation */
 @keyframes floatUp{
     0%{
         transform:translateY(100vh) scale(0.8);
@@ -53,14 +50,12 @@ body{
     }
 }
 
-/* MAIN CONTAINER */
 .wrapper{
     max-width:900px;
     margin:0 auto;
     padding:40px 20px;
 }
 
-/* MOVIE TITLE */
 h2{
     font-size:2.2rem;
     margin-bottom:10px;
@@ -72,7 +67,6 @@ p.synopsis{
     margin-bottom:30px;
 }
 
-/* HEADER ROW */
 .header-row{
     display:flex;
     justify-content:space-between;
@@ -88,14 +82,12 @@ p.synopsis{
     color:#e8b84b;
 }
 
-/* GRID */
 .grid{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
     gap:18px;
 }
 
-/* CARD */
 .card{
     background:rgba(20,20,20,0.85);
     border:1px solid rgba(255,255,255,0.06);
@@ -110,7 +102,6 @@ p.synopsis{
     border-color:rgba(232,184,75,0.4);
 }
 
-/* TEXT */
 .date{
     font-size:0.85rem;
     opacity:0.6;
@@ -133,7 +124,6 @@ p.synopsis{
     font-weight:700;
 }
 
-/* BUTTON */
 .btn{
     display:block;
     text-align:center;
@@ -156,25 +146,21 @@ p.synopsis{
 
 <body>
 
-<!-- POPCORN BACKGROUND -->
 <div class="popcorn-bg" id="popcorn-bg"></div>
 
 <div class="wrapper">
 
-    <!-- TITLE -->
     <h2>{{ movie.title }}</h2>
 
     <p class="synopsis">
         {{ movie.synopsis }}
     </p>
 
-    <!-- HEADER -->
     <div class="header-row">
         <h3>Available Schedules</h3>
         <div class="badge">{{ cinema_type|upper }}</div>
     </div>
 
-    <!-- GRID -->
     <div class="grid">
 
     {% for s in schedules %}
@@ -205,7 +191,6 @@ p.synopsis{
 
 <script>
 
-/* GENERATE MINIMAL POPCORN ANIMATION */
 const container = document.getElementById("popcorn-bg");
 
 for(let i=0;i<35;i++){

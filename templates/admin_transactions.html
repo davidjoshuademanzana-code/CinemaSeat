@@ -116,10 +116,8 @@ tr:hover{
     <td>{{ t.row_label }}{{ t.seat_number }}</td>
     <td>₱{{ t.seat_price }}</td>
 
-    <!-- MODE OF PAYMENT -->
     <td>{{ t.payment_method or 'Not Paid' }}</td>
 
-    <!-- PAYMENT STATUS -->
     <td>
         {% if t.payment_status == 'PAID' %}
             <span class="badge paid">PAID</span>
